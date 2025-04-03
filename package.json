@@ -1,0 +1,28 @@
+{
+  "name": "get-version-action",
+  "version": "1.0.0",
+  "description": "A GitHub Action which extracts the version from github.ref.",
+  "main": "src/index.js",
+  "scripts": {
+    "changelog": "changelog --format markdownlint --create --release",
+    "lint": "standard src/**/*.js test/**/*.js",
+    "lint:fix": "standard --fix src/**/*.js test/**/*.js",
+    "package": "ncc build src/index.js -o dist",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "author": "7H3LaughingMan",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0",
+    "semver": "^7.7.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@vercel/ncc": "^0.38.3",
+    "jest": "^29.7.0",
+    "keep-a-changelog": "^2.6.2",
+    "standard": "^17.1.2"
+  }
+}
